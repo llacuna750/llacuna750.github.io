@@ -12,15 +12,18 @@ function Projects() {
 
               return (
                 <article className="project-row" key={project.id}>
-                  {project.preview && (
+                  {project.previewImage && (
                     <div className="project-preview">
                       <div className="project-preview-frame">
-                        <iframe
-                          src={project.preview}
-                          title={`${project.title} live page preview`}
+                        <img
+                          src={project.previewImage}
+                          srcSet={project.previewSrcSet}
+                          sizes={project.previewSizes}
+                          alt={project.previewAlt}
+                          width="1200"
+                          height="600"
                           loading="lazy"
-                          tabIndex={-1}
-                          aria-hidden="true"
+                          decoding="async"
                         />
                         <a
                           className="project-preview-open"
@@ -42,7 +45,7 @@ function Projects() {
                       {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                     </div>
                   </div>
-                  {!project.preview && (
+                  {!project.previewImage && (
                     <a
                       href={project.path}
                       aria-label={
