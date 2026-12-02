@@ -7,20 +7,58 @@ function Projects() {
         <h2 className="section-label" id="projects-title">Projects</h2>
         {projectsData.length > 0 ? (
           <div className="projects-list">
-            {projectsData.map((project) => (
-              <article className="project-row" key={project.id}>
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <div className="project-tags">
-                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            {projectsData.map((project) => {
+              const isExternalLink = /^https?:\/\//i.test(project.path)
+
+              return (
+                <article className="project-row" key={project.id}>
+                  {project.preview && (
+                    <div className="project-preview">
+                      <div className="project-preview-frame">
+                        <iframe
+                          src={project.preview}
+                          title={`${project.title} live page preview`}
+                          loading="lazy"
+                          tabIndex={-1}
+                          aria-hidden="true"
+                        />
+                        <a
+                          className="project-preview-open"
+                          href={project.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} live site in a new tab`}
+                        />
+                      </div>
+                      <p className="project-preview-note">
+                        <span>Live page preview</span>
+                      </p>
+                    </div>
+                  )}
+                  <div className="project-row-content">
+                    <h3>{project.title}</h3>
+                    <p>{project.summary}</p>
+                    <div className="project-tags">
+                      {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                    </div>
                   </div>
-                </div>
-                <a href={project.path} aria-label={`Read the ${project.title} case study`}>
-                  Read case study
-                </a>
-              </article>
-            ))}
+                  {!project.preview && (
+                    <a
+                      href={project.path}
+                      aria-label={
+                        isExternalLink
+                          ? 'Open ' + project.title + ' live demo in a new tab'
+                          : 'Read the ' + project.title + ' case study'
+                      }
+                      target={isExternalLink ? '_blank' : undefined}
+                      rel={isExternalLink ? 'noopener noreferrer' : undefined}
+                    >
+                      {isExternalLink ? 'Live demo' : 'Read case study'}
+                    </a>
+                  )}
+                </article>
+              )
+            })}
           </div>
         ) : (
           <p className="empty-projects">No projects yet.</p>

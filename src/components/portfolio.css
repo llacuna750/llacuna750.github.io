@@ -643,6 +643,11 @@ h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
+  transition: transform 250ms ease;
+}
+
+.profile-details:hover {
+  transform: translateY(-2px);
 }
 
 .profile-details > .card {
@@ -678,10 +683,37 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 4px 7px;
+  border-radius: 7px;
   color: var(--text);
   font-size: 0.68rem;
   line-height: 1.2;
   white-space: nowrap;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.tech-item:hover {
+  transform: translateY(-2px) scale(1.04);
+  color: var(--focus);
+  background-color: var(--hover);
+  box-shadow: 0 4px 12px var(--glow-one);
+}
+
+.card:hover .tech-item {
+  animation: tech-item-reveal 260ms ease both;
+}
+
+.card:hover .tech-item:nth-child(2) { animation-delay: 40ms; }
+.card:hover .tech-item:nth-child(3) { animation-delay: 80ms; }
+.card:hover .tech-item:nth-child(4) { animation-delay: 120ms; }
+
+@keyframes tech-item-reveal {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
 }
 
 .tech-icon {
@@ -689,6 +721,11 @@ h2 {
   flex: 0 0 20px;
   width: 20px;
   height: 20px;
+  transition: transform 180ms ease;
+}
+
+.tech-item:hover .tech-icon {
+  transform: scale(1.1);
 }
 
 .tech-icon-express {
@@ -734,6 +771,65 @@ h2 {
 
 .project-row {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.project-preview {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.project-preview-frame {
+  position: relative;
+  overflow: hidden;
+  height: 21rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px var(--glow-one);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-preview:hover .project-preview-frame,
+.project-preview:focus-within .project-preview-frame {
+  border-color: var(--card-hover-border-color);
+  box-shadow: 0 16px 38px var(--glow-one);
+}
+
+.project-preview-frame iframe {
+  display: block;
+  width: 142.857%;
+  height: 30rem;
+  border: 0;
+  pointer-events: none;
+  transform: scale(0.7);
+  transform-origin: top left;
+}
+
+.project-preview-open {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.project-preview-open:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -4px;
+}
+
+.project-preview-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 12px 2px 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.project-preview-note a {
+  color: var(--focus);
+  text-underline-offset: 0.2em;
 }
 
 .project-kind,
@@ -1063,6 +1159,12 @@ h2 {
   }
   .profile-details { grid-template-columns: 1fr; }
   .project-row { grid-template-columns: 1fr; }
+  .project-preview { grid-column: 1; }
+  .project-preview-frame { height: 20rem; }
+  .project-preview-frame iframe {
+    width: 150%;
+    transform: scale(0.666667);
+  }
   .case-study { padding: 48px 0; }
   .case-study-intro h1 { max-width: none; }
   .case-study-facts { grid-template-columns: 1fr; }
@@ -1085,6 +1187,7 @@ h2 {
   .text-link,
   .site-footer a,
   .project-row > a,
+  .project-preview-frame,
   .activity-profile-link,
   .certificate-row,
   .email-link,
@@ -1092,6 +1195,9 @@ h2 {
   .theme-toggle,
   .menu-toggle,
   .activity-year-toggle button,
+  .profile-details,
+  .tech-item,
+  .tech-icon,
   .card,
   .card .shine,
   .card .tiles,
@@ -1113,6 +1219,9 @@ h2 {
   .menu-toggle:active,
   .activity-year-toggle button:active,
   .activity-year-toggle button:hover,
+  .profile-details:hover,
+  .tech-item:hover,
+  .tech-item:hover .tech-icon,
   .main-nav a:hover,
   .nav-cta:hover,
   .text-link:hover,
@@ -1134,6 +1243,8 @@ h2 {
   .email-link:active,
   .card:hover,
   .profile-card.is-hovered { transform: none; }
+
+  .card:hover .tech-item { animation: none; }
 
   .profile-card.is-hovered .profile-photo-shin,
   .profile-card.is-hovered .profile-photo-real {
