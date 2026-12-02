@@ -143,7 +143,23 @@ export const certificatesData = [
   },
 ];
 
-export const projectsData = []
+export const projectsData = [
+  {
+    id: 'assignment-notifier',
+    title: 'AssignmentNotifier',
+    summary:
+      'Track assignments and study sessions with live timers and Messenger deadline alerts.',
+    tags: [
+      'Node.js',
+      'Express.js',
+      'MySQL',
+      'Meta Graph API',
+      'Railway',
+    ],
+    path: 'https://assignmentnotifier.up.railway.app/',
+    preview: 'https://assignmentnotifier.up.railway.app/',
+  },
+]
 
 export const skillsCategories = [
   {
