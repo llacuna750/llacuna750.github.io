@@ -2,6 +2,7 @@ import Techstack from "./components/Techstack.jsx";
 import Certificates from './components/Certificates.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import ConstellationNetwork from './components/ConstellationNetwork.jsx'
 import GitHubActivity from './components/GitHubActivity.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -14,6 +15,7 @@ function App() {
 
   return (
     <>
+      <ConstellationNetwork />
       <Header theme={theme} onThemeToggle={toggleTheme} />
       <main>
         <Hero />
