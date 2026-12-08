@@ -146,7 +146,7 @@ export const certificatesData = [
 export const projectsData = [
   {
     id: 'assignment-notifier',
-    title: 'AssignmentNotifier',
+    title: 'Noffy',
     summary:
       'Track assignments and study sessions with live timers and Messenger deadline alerts.',
     tags: [
@@ -156,12 +156,12 @@ export const projectsData = [
       'Meta Graph API',
       'Railway',
     ],
-    path: 'https://assignmentnotifier.up.railway.app/',
+    path: 'https://noffy.up.railway.app/',
     previewImage: '/assignmentnotifier-preview.png',
     previewSrcSet:
       '/assignmentnotifier-preview-640.png 640w, /assignmentnotifier-preview-800.png 800w, /assignmentnotifier-preview.png 1200w',
     previewSizes: '(max-width: 720px) calc(100vw - 32px), 680px',
-    previewAlt: 'AssignmentNotifier sign-in page with email and password fields',
+    previewAlt: 'Noffy sign-in page with email and password fields',
   },
 ]
 
